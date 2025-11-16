@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Box Model Tutorial</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f5f5f5;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        
+        .section {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        /* Box Model Visualization */
+        .box-model-demo {
+            margin: 2rem auto;
+            max-width: 600px;
+        }
+        
+        .box-visual {
+            background: #3498db;
+            padding: 40px;
+            border: 20px solid #e74c3c;
+            margin: 40px;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .box-visual::before {
+            content: 'MARGIN';
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #f39c12;
+            font-size: 0.9rem;
+        }
+        
+        .box-visual::after {
+            content: 'BORDER';
+            position: absolute;
+            top: -10px;
+            right: -60px;
+            color: #e74c3c;
+            font-size: 0.9rem;
+        }
+        
+        /* Box Sizing Comparison */
+        .box-sizing-demo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .box-content-box {
+            width: 200px;
+            padding: 20px;
+            border: 10px solid #3498db;
+            background: #ecf0f1;
+            box-sizing: content-box;
+        }
+        
+        .box-border-box {
+            width: 200px;
+            padding: 20px;
+            border: 10px solid #2ecc71;
+            background: #ecf0f1;
+            box-sizing: border-box;
+        }
+        
+        /* Display Properties */
+        .display-demo {
+            margin: 2rem 0;
+        }
+        
+        .block-element {
+            display: block;
+            background: #3498db;
+            color: white;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .inline-element {
+            display: inline;
+            background: #e74c3c;
+            color: white;
+            padding: 0.5rem;
+            margin: 0.5rem;
+        }
+        
+        .inline-block-element {
+            display: inline-block;
+            background: #2ecc71;
+            color: white;
+            padding: 1rem;
+            margin: 0.5rem;
+            width: 150px;
+        }
+        
+        /* Margin and Padding Examples */
+        .spacing-demo {
+            background: #ecf0f1;
+            padding: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .margin-example {
+            background: #3498db;
+            color: white;
+            padding: 1rem;
+            margin: 20px;
+        }
+        
+        .padding-example {
+            background: #e74c3c;
+            color: white;
+            padding: 30px;
+            margin: 20px;
+        }
+        
+        .margin-auto {
+            background: #2ecc71;
+            color: white;
+            padding: 1rem;
+            width: 300px;
+            margin: 20px auto;
+            text-align: center;
+        }
+        
+        /* Border Styles */
+        .border-demo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .border-box {
+            padding: 1rem;
+            text-align: center;
+            background: #ecf0f1;
+        }
+        
+        .border-solid { border: 3px solid #3498db; }
+        .border-dashed { border: 3px dashed #e74c3c; }
+        .border-dotted { border: 3px dotted #2ecc71; }
+        .border-double { border: 5px double #f39c12; }
+        .border-groove { border: 5px groove #9b59b6; }
+        .border-ridge { border: 5px ridge #1abc9c; }
+        
+        .border-radius {
+            border: 3px solid #3498db;
+            border-radius: 15px;
+        }
+        
+        .border-radius-circle {
+            border: 3px solid #e74c3c;
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem auto;
+        }
+        
+        /* Overflow */
+        .overflow-demo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .overflow-box {
+            height: 100px;
+            border: 2px solid #3498db;
+            padding: 1rem;
+            background: #ecf0f1;
+        }
+        
+        .overflow-visible { overflow: visible; }
+        .overflow-hidden { overflow: hidden; }
+        .overflow-scroll { overflow: scroll; }
+        .overflow-auto { overflow: auto; }
+        
+        code {
+            background: #f4f4f4;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e74c3c;
+        }
+        
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>CSS Box Model Tutorial</h1>
+    
+    <!-- Box Model Basics -->
+    <div class="section">
+        <h2>1. The Box Model</h2>
+        <p>
+            Every HTML element is essentially a box. The CSS box model describes how these boxes 
+            are structured and how their dimensions are calculated.
+        </p>
+        
+        <div class="box-model-demo">
+            <div class="box-visual">
+                CONTENT<br>
+                <small style="font-weight: normal;">The actual content (text, images, etc.)</small>
+                <div style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 0.9rem;">
+                    PADDING
+                </div>
+            </div>
+        </div>
+        
+        <h3>Box Model Components (from inside out):</h3>
+        <ol>
+            <li><strong>Content</strong> - The actual content (text, images, etc.)</li>
+            <li><strong>Padding</strong> - Space between content and border (transparent)</li>
+            <li><strong>Border</strong> - Border around padding and content</li>
+            <li><strong>Margin</strong> - Space outside the border (transparent)</li>
+        </ol>
+        
+        <div class="code-block">
+            <code>
+/* Total width = width + padding-left + padding-right + border-left + border-right + margin-left + margin-right */<br>
+.box {<br>
+&nbsp;&nbsp;width: 200px;<br>
+&nbsp;&nbsp;padding: 20px;<br>
+&nbsp;&nbsp;border: 10px solid black;<br>
+&nbsp;&nbsp;margin: 15px;<br>
+}<br>
+/* Total width = 200 + 40 + 20 + 30 = 290px */
+            </code>
+        </div>
+    </div>
+    
+    <!-- Box Sizing -->
+    <div class="section">
+        <h2>2. Box-Sizing Property</h2>
+        <p>
+            The <code>box-sizing</code> property controls how the total width and height of an element is calculated.
+        </p>
+        
+        <div class="box-sizing-demo">
+            <div>
+                <h3>content-box (default)</h3>
+                <div class="box-content-box">
+                    Width: 200px<br>
+                    Padding: 20px<br>
+                    Border: 10px<br>
+                    <strong>Total: 260px</strong>
+                </div>
+                <p><small>Width/height only includes content</small></p>
+            </div>
+            
+            <div>
+                <h3>border-box (recommended)</h3>
+                <div class="box-border-box">
+                    Width: 200px<br>
+                    Padding: 20px<br>
+                    Border: 10px<br>
+                    <strong>Total: 200px</strong>
+                </div>
+                <p><small>Width/height includes padding and border</small></p>
+            </div>
+        </div>
+        
+        <div class="code-block">
+            <code>
+/* Best practice: Apply to all elements */<br>
+* {<br>
+&nbsp;&nbsp;box-sizing: border-box;<br>
+}
+            </code>
+        </div>
+    </div>
+    
+    <!-- Display Property -->
+    <div class="section">
+        <h2>3. Display Property</h2>
+        
+        <div class="display-demo">
+            <h3>Block Elements</h3>
+            <div class="block-element">Block 1 - Takes full width</div>
+            <div class="block-element">Block 2 - Starts on new line</div>
+            
+            <h3>Inline Elements</h3>
+            <p>
+                <span class="inline-element">Inline 1</span>
+                <span class="inline-element">Inline 2</span>
+                <span class="inline-element">Inline 3</span>
+                - Flow with text, no width/height
+            </p>
+            
+            <h3>Inline-Block Elements</h3>
+            <div>
+                <div class="inline-block-element">Inline-Block 1</div>
+                <div class="inline-block-element">Inline-Block 2</div>
+                <div class="inline-block-element">Inline-Block 3</div>
+            </div>
+            <p><small>Flow like inline but accept width/height like block</small></p>
+        </div>
+        
+        <h3>Display Values:</h3>
+        <ul>
+            <li><code>block</code> - Takes full width, starts on new line (div, p, h1-h6)</li>
+            <li><code>inline</code> - Flows with text, no width/height (span, a, strong)</li>
+            <li><code>inline-block</code> - Flows like inline but accepts dimensions</li>
+            <li><code>none</code> - Hides element completely</li>
+            <li><code>flex</code> - Flexbox container (covered in next lesson)</li>
+            <li><code>grid</code> - Grid container (covered in next lesson)</li>
+        </ul>
+    </div>
+    
+    <!-- Margin and Padding -->
+    <div class="section">
+        <h2>4. Margin and Padding</h2>
+        
+        <div class="spacing-demo">
+            <div class="margin-example">
+                This box has 20px margin on all sides
+            </div>
+            
+            <div class="padding-example">
+                This box has 30px padding on all sides
+            </div>
+            
+            <div class="margin-auto">
+                This box is centered with margin: auto
+            </div>
+        </div>
+        
+        <h3>Shorthand Syntax:</h3>
+        <div class="code-block">
+            <code>
+/* All sides */<br>
+margin: 20px;<br>
+<br>
+/* Vertical | Horizontal */<br>
+margin: 20px 40px;<br>
+<br>
+/* Top | Horizontal | Bottom */<br>
+margin: 20px 40px 30px;<br>
+<br>
+/* Top | Right | Bottom | Left (clockwise) */<br>
+margin: 20px 40px 30px 10px;<br>
+<br>
+/* Individual sides */<br>
+margin-top: 20px;<br>
+margin-right: 40px;<br>
+margin-bottom: 30px;<br>
+margin-left: 10px;<br>
+<br>
+/* Center horizontally */<br>
+margin: 0 auto;
+            </code>
+        </div>
+    </div>
+    
+    <!-- Borders -->
+    <div class="section">
+        <h2>5. Borders</h2>
+        
+        <div class="border-demo">
+            <div class="border-box border-solid">Solid</div>
+            <div class="border-box border-dashed">Dashed</div>
+            <div class="border-box border-dotted">Dotted</div>
+            <div class="border-box border-double">Double</div>
+            <div class="border-box border-groove">Groove</div>
+            <div class="border-box border-ridge">Ridge</div>
+            <div class="border-box border-radius">Rounded Corners</div>
+        </div>
+        
+        <div class="border-radius-circle">Circle</div>
+        
+        <h3>Border Syntax:</h3>
+        <div class="code-block">
+            <code>
+/* Shorthand: width style color */<br>
+border: 2px solid #3498db;<br>
+<br>
+/* Individual sides */<br>
+border-top: 2px solid red;<br>
+border-right: 3px dashed blue;<br>
+<br>
+/* Border radius */<br>
+border-radius: 10px; /* All corners */<br>
+border-radius: 10px 20px; /* Top-left/bottom-right | Top-right/bottom-left */<br>
+border-radius: 10px 20px 30px 40px; /* Clockwise from top-left */<br>
+border-radius: 50%; /* Perfect circle (if width = height) */
+            </code>
+        </div>
+    </div>
+    
+    <!-- Overflow -->
+    <div class="section">
+        <h2>6. Overflow Property</h2>
+        <p>Controls what happens when content is too large for its container.</p>
+        
+        <div class="overflow-demo">
+            <div>
+                <h4>visible (default)</h4>
+                <div class="overflow-box overflow-visible">
+                    This is a lot of content that will overflow the container. 
+                    With overflow: visible, the content will extend beyond the box boundaries.
+                    This is the default behavior.
+                </div>
+            </div>
+            
+            <div>
+                <h4>hidden</h4>
+                <div class="overflow-box overflow-hidden">
+                    This is a lot of content that will overflow the container. 
+                    With overflow: hidden, the content will be clipped and hidden.
+                    No scrollbars will appear.
+                </div>
+            </div>
+            
+            <div>
+                <h4>scroll</h4>
+                <div class="overflow-box overflow-scroll">
+                    This is a lot of content that will overflow the container. 
+                    With overflow: scroll, scrollbars will always be visible.
+                    You can scroll to see hidden content.
+                </div>
+            </div>
+            
+            <div>
+                <h4>auto</h4>
+                <div class="overflow-box overflow-auto">
+                    This is a lot of content that will overflow the container. 
+                    With overflow: auto, scrollbars appear only when needed.
+                    This is usually the best choice.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Exercise -->
+    <div class="section">
+        <h2>📝 Practice Exercise</h2>
+        <p>Create a card component with:</p>
+        <ol>
+            <li>A container with padding, border, and margin</li>
+            <li>Use <code>box-sizing: border-box</code></li>
+            <li>Add rounded corners with <code>border-radius</code></li>
+            <li>Include an image, title, and description</li>
+            <li>Center the card using <code>margin: auto</code></li>
+            <li>Add a hover effect that changes the border color</li>
+        </ol>
+    </div>
+</body>
+</html>

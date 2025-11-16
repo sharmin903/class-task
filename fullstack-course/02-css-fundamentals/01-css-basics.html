@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Basics Tutorial</title>
+    <style>
+        /* CSS Selectors */
+        
+        /* Element Selector - targets all <p> elements */
+        p {
+            line-height: 1.6;
+        }
+        
+        /* Class Selector - targets elements with class="highlight" */
+        .highlight {
+            background-color: yellow;
+            padding: 0.2rem 0.4rem;
+        }
+        
+        /* ID Selector - targets element with id="main-title" */
+        #main-title {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        /* Multiple Selectors */
+        h1, h2, h3 {
+            font-family: 'Georgia', serif;
+        }
+        
+        /* Descendant Selector - targets <p> inside .container */
+        .container p {
+            margin-bottom: 1rem;
+        }
+        
+        /* Child Selector - direct children only */
+        .parent > .child {
+            border-left: 3px solid #3498db;
+            padding-left: 1rem;
+        }
+        
+        /* Attribute Selector */
+        a[target="_blank"] {
+            color: #e74c3c;
+        }
+        
+        a[href^="https"] {
+            text-decoration: underline;
+        }
+        
+        /* Pseudo-classes */
+        a:hover {
+            color: #c0392b;
+            text-decoration: none;
+        }
+        
+        li:first-child {
+            font-weight: bold;
+        }
+        
+        li:last-child {
+            font-style: italic;
+        }
+        
+        li:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        /* Pseudo-elements */
+        .quote::before {
+            content: '"';
+            font-size: 2rem;
+            color: #3498db;
+        }
+        
+        .quote::after {
+            content: '"';
+            font-size: 2rem;
+            color: #3498db;
+        }
+        
+        /* Colors */
+        .color-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .color-box {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+        
+        .hex { background-color: #3498db; }
+        .rgb { background-color: rgb(231, 76, 60); }
+        .rgba { background-color: rgba(46, 204, 113, 0.7); }
+        .hsl { background-color: hsl(280, 60%, 60%); }
+        
+        /* Units */
+        .units-demo {
+            margin: 2rem 0;
+        }
+        
+        .px-box { width: 200px; background: #3498db; }
+        .percent-box { width: 50%; background: #e74c3c; }
+        .em-box { font-size: 1.5em; background: #2ecc71; }
+        .rem-box { font-size: 1.5rem; background: #f39c12; }
+        
+        .units-demo > div {
+            color: white;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 4px;
+        }
+        
+        /* Typography */
+        .typography-demo {
+            margin: 2rem 0;
+        }
+        
+        .font-example-1 {
+            font-family: 'Georgia', serif;
+            font-size: 1.2rem;
+            font-weight: 400;
+            line-height: 1.8;
+        }
+        
+        .font-example-2 {
+            font-family: 'Arial', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .text-align-left { text-align: left; }
+        .text-align-center { text-align: center; }
+        .text-align-right { text-align: right; }
+        .text-align-justify { text-align: justify; }
+        
+        /* General Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e74c3c;
+        }
+        
+        .example-box {
+            border: 2px dashed #ddd;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="main-title">CSS Basics Tutorial</h1>
+    
+    <!-- Selectors -->
+    <div class="container">
+        <h2>1. CSS Selectors</h2>
+        <p>CSS selectors are patterns used to select the elements you want to style.</p>
+        
+        <h3>Types of Selectors:</h3>
+        <ul>
+            <li><code>element</code> - Selects all elements of that type</li>
+            <li><code>.class</code> - Selects elements with that class</li>
+            <li><code>#id</code> - Selects element with that ID</li>
+            <li><code>element.class</code> - Selects specific elements with that class</li>
+            <li><code>element > child</code> - Selects direct children</li>
+            <li><code>element descendant</code> - Selects all descendants</li>
+        </ul>
+        
+        <div class="example-box">
+            <p>This is a regular paragraph.</p>
+            <p class="highlight">This paragraph has the "highlight" class.</p>
+            <div class="parent">
+                <div class="child">This is a direct child with special styling.</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Colors -->
+    <div class="container">
+        <h2>2. Colors in CSS</h2>
+        <p>CSS supports multiple color formats:</p>
+        
+        <div class="color-examples">
+            <div class="color-box hex">HEX<br>#3498db</div>
+            <div class="color-box rgb">RGB<br>rgb(231,76,60)</div>
+            <div class="color-box rgba">RGBA<br>rgba(46,204,113,0.7)</div>
+            <div class="color-box hsl">HSL<br>hsl(280,60%,60%)</div>
+        </div>
+        
+        <ul>
+            <li><strong>HEX:</strong> <code>#RRGGBB</code> or <code>#RGB</code></li>
+            <li><strong>RGB:</strong> <code>rgb(red, green, blue)</code> - values 0-255</li>
+            <li><strong>RGBA:</strong> <code>rgba(red, green, blue, alpha)</code> - alpha 0-1</li>
+            <li><strong>HSL:</strong> <code>hsl(hue, saturation%, lightness%)</code></li>
+            <li><strong>Named:</strong> <code>red</code>, <code>blue</code>, <code>green</code>, etc.</li>
+        </ul>
+    </div>
+    
+    <!-- Units -->
+    <div class="container">
+        <h2>3. CSS Units</h2>
+        <p>CSS provides various units for sizing elements:</p>
+        
+        <div class="units-demo">
+            <div class="px-box">200px - Absolute pixels</div>
+            <div class="percent-box">50% - Percentage of parent</div>
+            <div class="em-box">1.5em - Relative to parent font-size</div>
+            <div class="rem-box">1.5rem - Relative to root font-size</div>
+        </div>
+        
+        <h3>Common Units:</h3>
+        <ul>
+            <li><strong>px</strong> - Pixels (absolute)</li>
+            <li><strong>%</strong> - Percentage of parent element</li>
+            <li><strong>em</strong> - Relative to parent element's font-size</li>
+            <li><strong>rem</strong> - Relative to root element's font-size</li>
+            <li><strong>vh/vw</strong> - Viewport height/width (1vh = 1% of viewport)</li>
+            <li><strong>vmin/vmax</strong> - Smaller/larger of vh or vw</li>
+        </ul>
+    </div>
+    
+    <!-- Typography -->
+    <div class="container">
+        <h2>4. Typography</h2>
+        
+        <div class="typography-demo">
+            <p class="font-example-1">
+                This text uses Georgia serif font with increased line-height for better readability.
+            </p>
+            
+            <p class="font-example-2">
+                This text is bold, uppercase, with letter spacing
+            </p>
+        </div>
+        
+        <h3>Typography Properties:</h3>
+        <ul>
+            <li><code>font-family</code> - Font typeface</li>
+            <li><code>font-size</code> - Size of text</li>
+            <li><code>font-weight</code> - Boldness (100-900 or keywords)</li>
+            <li><code>font-style</code> - Normal, italic, oblique</li>
+            <li><code>line-height</code> - Space between lines</li>
+            <li><code>letter-spacing</code> - Space between characters</li>
+            <li><code>text-align</code> - Alignment (left, center, right, justify)</li>
+            <li><code>text-transform</code> - Uppercase, lowercase, capitalize</li>
+            <li><code>text-decoration</code> - Underline, overline, line-through</li>
+        </ul>
+        
+        <div class="example-box">
+            <p class="text-align-left">Left aligned text</p>
+            <p class="text-align-center">Center aligned text</p>
+            <p class="text-align-right">Right aligned text</p>
+            <p class="text-align-justify">
+                Justified text spreads content evenly across the line. This is useful for 
+                creating newspaper-like columns where text aligns on both left and right edges.
+            </p>
+        </div>
+    </div>
+    
+    <!-- Pseudo-classes and Pseudo-elements -->
+    <div class="container">
+        <h2>5. Pseudo-classes & Pseudo-elements</h2>
+        
+        <h3>Pseudo-classes (hover, focus, etc.):</h3>
+        <p>
+            <a href="#" target="_blank">Hover over this link</a> to see the hover effect.
+        </p>
+        
+        <h3>List with pseudo-classes:</h3>
+        <ul>
+            <li>First item (bold)</li>
+            <li>Second item (even - gray background)</li>
+            <li>Third item</li>
+            <li>Fourth item (even - gray background)</li>
+            <li>Last item (italic)</li>
+        </ul>
+        
+        <h3>Pseudo-elements (::before, ::after):</h3>
+        <p class="quote">This text has decorative quotes added with pseudo-elements</p>
+    </div>
+    
+    <!-- Specificity -->
+    <div class="container">
+        <h2>6. CSS Specificity</h2>
+        <p>When multiple rules target the same element, specificity determines which rule applies:</p>
+        
+        <ol>
+            <li><strong>Inline styles</strong> - Highest priority (1000 points)</li>
+            <li><strong>IDs</strong> - 100 points</li>
+            <li><strong>Classes, attributes, pseudo-classes</strong> - 10 points</li>
+            <li><strong>Elements, pseudo-elements</strong> - 1 point</li>
+        </ol>
+        
+        <div class="example-box">
+            <code>
+                #header { } /* 100 */<br>
+                .nav-item { } /* 10 */<br>
+                div { } /* 1 */<br>
+                #header .nav-item { } /* 110 */<br>
+                div.nav-item { } /* 11 */
+            </code>
+        </div>
+        
+        <p><strong>!important</strong> overrides all specificity (use sparingly!):</p>
+        <code>color: red !important;</code>
+    </div>
+    
+    <!-- Exercise -->
+    <div class="container">
+        <h2>📝 Practice Exercise</h2>
+        <p>Create a new HTML file and practice:</p>
+        <ol>
+            <li>Use different types of selectors</li>
+            <li>Experiment with colors (hex, rgb, hsl)</li>
+            <li>Try different units (px, em, rem, %)</li>
+            <li>Style text with various typography properties</li>
+            <li>Add hover effects to links and buttons</li>
+            <li>Use pseudo-elements to add decorative content</li>
+        </ol>
+    </div>
+</body>
+</html>

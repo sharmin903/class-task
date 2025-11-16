@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantic HTML5 Example</title>
+    <style>
+        /* Basic styling to visualize semantic structure */
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 0; padding: 0; }
+        header { background: #333; color: white; padding: 1rem; }
+        nav { background: #444; padding: 0.5rem; }
+        nav ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 1rem; }
+        nav a { color: white; text-decoration: none; }
+        main { padding: 2rem; max-width: 1200px; margin: 0 auto; }
+        article { margin-bottom: 2rem; padding: 1rem; border: 1px solid #ddd; }
+        aside { background: #f4f4f4; padding: 1rem; margin: 1rem 0; }
+        footer { background: #333; color: white; text-align: center; padding: 1rem; }
+        section { margin-bottom: 2rem; }
+    </style>
+</head>
+<body>
+    <!-- Header: Introductory content, logo, navigation -->
+    <header>
+        <h1>My Tech Blog</h1>
+        <p>Exploring the world of web development</p>
+    </header>
+    
+    <!-- Navigation: Main navigation links -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#articles">Articles</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Main: Primary content of the page -->
+    <main>
+        <!-- Article: Self-contained composition -->
+        <article>
+            <header>
+                <h2>Understanding Semantic HTML</h2>
+                <p>
+                    <time datetime="2025-11-16">November 16, 2025</time> | 
+                    By <span>John Doe</span>
+                </p>
+            </header>
+            
+            <!-- Section: Thematic grouping of content -->
+            <section>
+                <h3>What is Semantic HTML?</h3>
+                <p>
+                    Semantic HTML uses HTML tags that convey meaning about the content they contain,
+                    rather than just how they should look. This improves accessibility, SEO, and code maintainability.
+                </p>
+            </section>
+            
+            <section>
+                <h3>Benefits of Semantic HTML</h3>
+                <ul>
+                    <li><strong>Accessibility:</strong> Screen readers can better understand page structure</li>
+                    <li><strong>SEO:</strong> Search engines can better index your content</li>
+                    <li><strong>Maintainability:</strong> Code is easier to read and understand</li>
+                    <li><strong>Future-proof:</strong> Works better with new technologies</li>
+                </ul>
+            </section>
+            
+            <!-- Aside: Tangentially related content -->
+            <aside>
+                <h4>💡 Pro Tip</h4>
+                <p>
+                    Always use semantic elements instead of generic &lt;div&gt; tags when appropriate.
+                    Your future self (and other developers) will thank you!
+                </p>
+            </aside>
+            
+            <section>
+                <h3>Common Semantic Elements</h3>
+                <dl>
+                    <dt>&lt;header&gt;</dt>
+                    <dd>Introductory content or navigational aids</dd>
+                    
+                    <dt>&lt;nav&gt;</dt>
+                    <dd>Navigation links</dd>
+                    
+                    <dt>&lt;main&gt;</dt>
+                    <dd>Main content of the document</dd>
+                    
+                    <dt>&lt;article&gt;</dt>
+                    <dd>Self-contained composition</dd>
+                    
+                    <dt>&lt;section&gt;</dt>
+                    <dd>Thematic grouping of content</dd>
+                    
+                    <dt>&lt;aside&gt;</dt>
+                    <dd>Content tangentially related to main content</dd>
+                    
+                    <dt>&lt;footer&gt;</dt>
+                    <dd>Footer information</dd>
+                </dl>
+            </section>
+            
+            <footer>
+                <p>Tags: <a href="#">HTML</a>, <a href="#">Web Development</a>, <a href="#">Semantics</a></p>
+            </footer>
+        </article>
+        
+        <article>
+            <header>
+                <h2>Getting Started with Web Development</h2>
+                <p><time datetime="2025-11-10">November 10, 2025</time></p>
+            </header>
+            
+            <section>
+                <p>
+                    Web development is an exciting field that combines creativity with technical skills.
+                    In this article, we'll explore the fundamentals you need to get started.
+                </p>
+            </section>
+            
+            <section>
+                <h3>Essential Skills</h3>
+                <ol>
+                    <li>HTML - Structure</li>
+                    <li>CSS - Styling</li>
+                    <li>JavaScript - Interactivity</li>
+                </ol>
+            </section>
+        </article>
+    </main>
+    
+    <!-- Footer: Footer information for the page -->
+    <footer>
+        <p>&copy; 2025 My Tech Blog. All rights reserved.</p>
+        <p>
+            <a href="#privacy" style="color: white;">Privacy Policy</a> | 
+            <a href="#terms" style="color: white;">Terms of Service</a>
+        </p>
+    </footer>
+</body>
+</html>
